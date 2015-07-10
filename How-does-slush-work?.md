@@ -3,12 +3,12 @@ First let's read [slush documentation](https://github.com/slushjs/slush#slush---
 To summarize:
 #### About slush
 
-* [`slush`](http://slushjs.github.io/#/) is a scaffolding system. 
-* It's like [`Yeoman`](http://yeoman.io/), and was created to replace Yeoman. 
+* [slush](http://slushjs.github.io/#/) is a scaffolding system. 
+* It's like [Yeoman](http://yeoman.io/), and was created to replace Yeoman. 
 * It's built on top of existing systems and doesn't do anything new or fancy.
-* It uses `gulp` for project scaffolding.
+* It uses [gulp]() for project scaffolding.
 * It tries to locate installed slush generators.
-* It tries to run the found generator using `liftoff`.
+* It tries to run the found generator using [liftoff]().
 * We need to install `slush` globally.
 * We need to install `slush generators` globally as well.
 
@@ -40,7 +40,11 @@ Use the following node modules to behave like a yeoman generator.
 |Prompt for overwriting files, during regeneration.|[gulp-conflict]()|
 
 
+#### Slush usage
 
+|Command|Behavior|
+|-------|--------|
+|||
 
 
 
