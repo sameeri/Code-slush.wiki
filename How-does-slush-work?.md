@@ -44,10 +44,13 @@ Use the following node modules to behave like a yeoman generator.
 
 |Command|Behavior|
 |-------|--------|
-|||
+|`npm install -g slush`|Install slush|
+|`slush`|List all installed slush generators|
+|`slush -v`, 'slush --version'|Get slush version info|
+|`slush <generator>`|Run an installed slush generator|
+|`slush <generator>[:<tasks>] [<args>]`|Run a task, ex: slush goSlush : AwesomeComponent|
 
-
-
+> Note: When we run `slush <generator>`, it runs the `default` task defined in the slushfile.
 
 
 
