@@ -28,7 +28,9 @@ To summarize:
 * Add `slushgenerator` as a keyword in the package.json
 * Create a `slushfile.js`. This is going to be run by gulp. So think of it as a gulpfile.
 
-#### To mimic a `yeoman` generator behavior
+#### To mimic a `yeoman generator` behavior
+
+Use the following node modules to behave like a yeoman generator.
 
 |Behavior|Dependency|
 |--------|----------|
