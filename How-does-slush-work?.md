@@ -18,7 +18,7 @@ slush@1.1.1 C:\Users\sameeri\AppData\Roaming\npm\node_modules\slush
 
 That was Easy Peasy! 
 
-slush has some dependencies. [minimist](https://github.com/substack/minimist) and [liftoff](https://github.com/substack/minimist) are two awesome node modules to help one create command line interfaces.
+slush has some dependencies. Among those are, [minimist](https://github.com/substack/minimist) and [liftoff](https://github.com/substack/minimist), two awesome node modules to help one create command line interfaces.
 
 To run slush:
 
@@ -71,7 +71,7 @@ slush-node@0.2.1 C:\Users\sameeri\AppData\Roaming\npm\node_modules\slush-node
 0.5.1)                                                                          
 ```
 
-If we run slush again, we can see that it lists out slush-node
+If we run slush again, we can see that it lists out slush-node.
 
 ```sh
 $ slush
@@ -102,7 +102,7 @@ slush has the [bin](https://docs.npmjs.com/files/package.json#bin) property spec
   }
 ```
 
-We can run an installed generator using `slush <generator` command. Although slush-node is the name of the node module, we only use the part after `slush-`. This is a convention. All slush generators are named such.
+We can run an installed generator using `slush <generator>` command. Although slush-node is the name of the node module, we only use the part after `slush-`. That is we run `slush node` and NOT `slush slush-node`.This is a convention. All slush generators are named such. They have a "slush-" prefix.
 
 ```sh
 $ slush node
@@ -113,4 +113,7 @@ $ slush node
 
 slush finds the generator and tries to run it. Awesome! Let's go find out how.
 
-This is the file in the codebase that we are interested in. [bin/slush.js](https://github.com/slushjs/slush/blob/master/bin/slush.js). This is how slush does what it does.
+The file in the codebase that we are interested in is [bin/slush.js](https://github.com/slushjs/slush/blob/master/bin/slush.js). 
+
+
+
