@@ -101,3 +101,5 @@ slush has the [bin](https://docs.npmjs.com/files/package.json#bin) property spec
     "slush": "./bin/slush.js"
   }
 ```
+This is the file in the codebase that we are interested in. [bin/slush.js](https://github.com/slushjs/slush/blob/master/bin/slush.js). This is how slush does what it does.
+
