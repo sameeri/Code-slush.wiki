@@ -115,5 +115,9 @@ slush finds the generator and tries to run it. Awesome! Let's go find out how.
 
 The file in the codebase that we are interested in is [bin/slush.js](https://github.com/slushjs/slush/blob/master/bin/slush.js). 
 
+I do a little code organization to make it apparent in which order the functions are first invoked.
 
+```js
+
+```
 
