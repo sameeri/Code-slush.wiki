@@ -27,7 +27,7 @@ $ slush
 [slush] Installed generators
 ```
 
-Slush tries to find any installed slush generators. 
+Slush tries to find any installed slush generators. We have none.
 
 Let's try to find slush's version.
 
