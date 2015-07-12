@@ -101,5 +101,16 @@ slush has the [bin](https://docs.npmjs.com/files/package.json#bin) property spec
     "slush": "./bin/slush.js"
   }
 ```
-This is the file in the codebase that we are interested in. [bin/slush.js](https://github.com/slushjs/slush/blob/master/bin/slush.js). This is how slush does what it does.
 
+We can run an installed generator using `slush <generator` command. Although slush-node is the name of the node module, we only use the part after `slush-`. This is a convention. All slush generators are named such.
+
+```sh
+$ slush node
+[slush] Using slushfile C:\Users\sameeri\AppData\Roaming\npm\node_modules\slush-node\slushfile.js
+[18:37:02] Starting 'node:default'...
+[?] What the module name? (slush)
+```
+
+slush finds the generator and tries to run it. Awesome! Let's go find out how.
+
+This is the file in the codebase that we are interested in. [bin/slush.js](https://github.com/slushjs/slush/blob/master/bin/slush.js). This is how slush does what it does.
