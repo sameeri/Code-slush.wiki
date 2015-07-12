@@ -8,7 +8,7 @@ To summarize:
 * It's built on top of existing systems and doesn't do anything new or fancy.
 * It uses [gulp]() for project scaffolding.
 * It tries to locate installed slush generators.
-* It tries to run the found generator using [liftoff]().
+* It tries to run the found generator using [liftoff](https://www.npmjs.com/package/liftoff).
 * We need to install `slush` globally.
 * We need to install `slush generators` globally as well.
 
@@ -34,10 +34,10 @@ Use the following node modules to behave like a yeoman generator.
 
 |Behavior|Dependency|
 |--------|----------|
-|Asking user questions|[Inquirer]()|
-|Templating|[gulp-template]()|
-|Install npm & bower packages after a project is scaffolded out|[gulp-install]()|
-|Prompt for overwriting files, during regeneration.|[gulp-conflict]()|
+|Asking user questions|[Inquirer](https://github.com/SBoudrias/Inquirer.js)|
+|Templating|[gulp-template](https://www.npmjs.com/package/gulp-template)|
+|Install npm & bower packages after a project is scaffolded out|[gulp-install](https://www.npmjs.com/package/gulp-install)|
+|Prompt for overwriting files, during regeneration.|[gulp-conflict](https://www.npmjs.com/package/gulp-conflict)|
 
 
 #### Slush usage
