@@ -446,9 +446,9 @@ if (!generatorName) {
 }
 ```
 
-#### Algorithm if generator is specified
+#### Algorithm if generator is specified, but not found
 
-  If generator is specified, but it is not found to be installed => Show error message and exit with error code.
+  > If generator is specified, but it is not found to be installed => Show error message and exit with error code.
 
 ```js
 var generator = getGenerator(generatorName);
@@ -469,3 +469,115 @@ generator undefined
 [slush] No generator by name: "angular" was found!
 [slush] Try installing it with `npm install -g slush-angular` first.
 ```
+
+#### Algorithm if generator is specified, and a generator is found
+
+> If a generator is specified and it is found, create a new instance of [liftoff]() and launch it with context.
+
+
+```js
+// Setting cwd and slushfile dir:
+argv.cwd = process.cwd();
+argv.slushfile = path.join(generator.path, 'slushfile.js');
+argv._ = generatorAndTasks;
+
+//console.log("Argv", argv);
+
+var cli = new Liftoff({
+  processTitle: 'slush',
+  moduleName: 'gulp',
+  configName: 'slushfile'
+  // completions: require('../lib/completion') FIXME
+});
+
+cli.on('require', function(name) {
+  gutil.log('Requiring external module', chalk.magenta(name));
+});
+
+cli.on('requireFail', function(name) {
+  gutil.log(chalk.red('Failed to load external module'), chalk.magenta(name));
+});
+
+cli.launch(handleArguments, argv);
+```js
+
+Here first, some context information such as `cwd`, `slushfile.js` path and the `tasks` are being set up in `argv`. 
+
+> slushfile.js path is generator's path + slushfile.js
+
+We are setting up liftoff with the object 
+
+```json
+{processTitle: 'slush',
+  moduleName: 'gulp',
+  configName: 'slushfile'}
+```
+
+That means, `gulp` module and `slushfile` module are necessary and we expect them to be found in the generator being run. 
+
+Next let's look at handleArguments to better understand what's going on!
+
+#### Generator is found and -v, -T are mentioned.
+> If a generator is specified and it is found, in addition to slush's version, log the generator version as well & quit.
+
+> If a generator is specified and it is found, and -v is not specified, see if gulp and slushfile are present in the generator path, otherwise, log an error and quit.
+
+>If a generator is specified and it is found, and both gulp, slushfile are present, if a `-T` switch is specified, log the available tasks.
+
+> Otherwise, require gulp and run start method and pass the task to run. If a task is specified, that will be run, otherwise default will be run.
+
+```js
+function handleArguments(env) {
+
+//  console.log("Environment that liftoff provides", env);
+    
+  var argv = env.argv;
+  var tasksFlag = argv.T || argv.tasks;
+  var tasks = argv._;
+  var toRun = tasks.length ? tasks : ['default'];
+  var args = params;
+
+  if (versionFlag) {
+    log(slushPackage.version);
+    if (env.modulePackage) {
+      gutil.log(env.modulePackage.version);
+    }
+    if (generator.pkg.version) {
+      console.log('[' + chalk.green('slush-' + generator.name) + '] ' + generator.pkg.version);
+    }
+    process.exit(0);
+  }
+
+  if (!env.modulePath) {
+    gutil.log(chalk.red('No local gulp install found in'), chalk.magenta(generator.path));
+    log(chalk.red('This is an issue with the `slush-' + generator.name + '` generator'));
+    process.exit(1);
+  }
+
+  if (!env.configPath) {
+    log(chalk.red('No slushfile found'));
+    log(chalk.red('This is an issue with the `slush-' + generator.name + '` generator'));
+    process.exit(1);
+  }
+
+  require(env.configPath);
+  log('Using slushfile', chalk.magenta(env.configPath));
+
+  var gulpInst = require(env.modulePath);
+  gulpInst.args = args;
+  logEvents(generator.name, gulpInst);
+
+  if (process.cwd() !== env.cwd) {
+    process.chdir(env.cwd);
+    gutil.log('Working directory changed to', chalk.magenta(env.cwd));
+  }
+
+  process.nextTick(function() {
+    if (tasksFlag) {
+      return logTasks(generator.name, gulpInst);
+    }
+    gulpInst.start.apply(gulpInst, toRun);
+  });
+}
+```
+
