@@ -408,6 +408,8 @@ Minimist converts this into an object structure.
 $ slush node -v
 Minimist argv { _: [ 'node' ], v: true }
 ```
+If an option such as `-v` or `--version` is passed minimist sets it as a boolean.
+Also, minimist stores the parameters in the `_` property.
 
 ```js
 var versionFlag = argv.v || argv.version;
@@ -416,8 +418,16 @@ console.log('params', params);
 var generatorAndTasks = params.length ? params.shift().split(':') : [];
 console.log(`Generator and tasks', generatorAndTasks);
 var generatorName = generatorAndTasks.shift();
+console.log(`Generator name', generatorName );
+console.log(`Generator and tasks after shifting', generatorAndTasks);
 ```
 
-If an option such as `-v` or `--version` is passed minimist sets it as a boolean.
-Also, minimist stores the parameters in the `_` property.
+```sh
+$ slush node:blah
+generator and tasks [ 'node', 'blah' ]
+Generator name node
+Generator and tasks after shifting [ 'blah' ]
+```
+
+
 
