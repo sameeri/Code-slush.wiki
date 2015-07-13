@@ -472,10 +472,7 @@ generator undefined
 
 #### Algorithm if generator is specified, and a generator is found
 
-> If a generator is specified and it is found, create a new instance of [liftoff]() and launch it with context.
-
-
-
+> If a generator is specified and it is found, first create a new instance of [liftoff](https://www.npmjs.com/package/liftoff) and launch it with context.
 
 ```js
 // Setting cwd and slushfile dir:
@@ -507,29 +504,49 @@ Here first, some context information such as `cwd`, `slushfile.js` path and the 
 
 > slushfile.js path is generator's path + slushfile.js
 
-We are setting up liftoff with the object 
-
+We are setting up liftoff with the object. 
 ```json
-{processTitle: 'slush',
+ {processTitle: 'slush',
   moduleName: 'gulp',
   configName: 'slushfile'}
 ```
 
-That means, `gulp` module and `slushfile` module are necessary and we expect them to be found in the generator being run. 
 Next let's look at handleArguments to better understand what's going on!
 
 > Note : The current slush uses version 0.10.0 of liftoff. The current version is 2.0.3. The API has changed since then. In v 0.10.0, the launch() method takes in a callback as the first argument and an argv as the second argument as is seen in slush's code. 
 
 
-#### Generator is found and -v, -T are mentioned.
+##### Algorithm if the switch -v is mentioned.
 > If a generator is specified and it is found, in addition to slush's version, log the generator version as well & quit.
 
+```sh
+$ slush node -v        
+[slush] 1.1.1          
+[07:27:01] 3.5.6       
+[slush-node] 0.2.1     
+```
 > If a generator is specified and it is found, and -v is not specified, see if gulp and slushfile are present in the generator path, otherwise, log an error and quit.
 
+liftoff will try to find whatever that `slushfile` is referring to in the environment.argv object.
+The slushfile property will be referencing the slushfile.js in the found generator's directory.
+And liftoff will also try to find `gulp` installed in the generator's node modules.
+ 
+That means, `gulp` module and `slushfile` module are necessary and we expect them to be found in the generator being run. 
+
+##### Algorithm if the switch -T is mentioned.
 >If a generator is specified and it is found, and both gulp, slushfile are present, if a `-T` switch is specified, log the available tasks.
 
+```sh
+$ slush node -T
+[slush] Using slushfile C:\Users\sameeri\AppData\Roaming\npm\node_modules\slush-node\slushfile.js
+[07:25:50] Tasks for generator node
+[07:25:50] └── default
+```
+
+##### Algorithm if no switches are mentioned.
 > Otherwise, require gulp and run start method and pass the task to run. If a task is specified, that will be run, otherwise default will be run.
 
+To do this, gulp.start() method is called.
 
 ```js
 function handleArguments(env) {
@@ -585,3 +602,9 @@ function handleArguments(env) {
   });
 }
 ```
+
+That is so simple. Not too much. Nothing too fancy! 
+
+The only thing that we have not discussed is how are generators found? 
+
+That is also a simple thing to look into and we shall do it in a separate post.
