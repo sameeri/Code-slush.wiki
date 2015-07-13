@@ -391,12 +391,33 @@ console.log('process.argv', process.argv);
 console.log('minimist argv', argv);
 ```
 
-`process.argv` gives us the command line arguments. This is an array, and the first two elements are
+`process.argv` gives us the command line arguments. This is an array, and the first two elements are node's path and slush's path.
+
+```sh
+$ slush node
+process.argv [ 'c:\\Program Files\\nodejs\\node.exe',
+  'c:\\Users\\sameeri\\AppData\\Roaming\\npm\\node_modules\\slush\\bin\\slush.js',
+  'node' ]
+```
+
+We want everything after the first two elements and so pass `process.argv.slice(2)` to minimist.
+
+Minimist converts this into an object structure. 
+
+```js
+$ slush node -v
+Minimist argv { _: [ 'node' ], v: true }
+```
 
 ```js
 var versionFlag = argv.v || argv.version;
 var params = argv._.slice();
 console.log('params', params);
 var generatorAndTasks = params.length ? params.shift().split(':') : [];
+console.log(`Generator and tasks', generatorAndTasks);
 var generatorName = generatorAndTasks.shift();
 ```
+
+If an option such as `-v` or `--version` is passed minimist sets it as a boolean.
+Also, minimist stores the parameters in the `_` property.
+
