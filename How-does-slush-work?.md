@@ -125,6 +125,10 @@ Resolving deltas: 100% (1153/1153), done.
 Checking connectivity... done.
 
 $ npm link
+npm WARN engineStrict Per-package engineStrict (found in this package's package.json)
+npm WARN engineStrict won't be used in npm 3+. Use the config setting `engine-strict` instead.
+C:\Users\sameeri\AppData\Roaming\npm\slush -> C:\Users\sameeri\AppData\Roaming\npm\node_modules\slush\bin\slush.js
+C:\Users\sameeri\AppData\Roaming\npm\node_modules\slush -> c:\sameeri\slush
 ```
 
 We can now make modifications to the code locally, and see slush's behavior.
