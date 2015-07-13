@@ -603,7 +603,7 @@ function handleArguments(env) {
 }
 ```
 
-That is so simple. Not too much. Nothing too fancy! 
+That is so simple. Not too much. Nothing too fancy! This knowledge will help us in writing our generators.
 
 The only thing that we have not discussed is how are generators found? 
 
