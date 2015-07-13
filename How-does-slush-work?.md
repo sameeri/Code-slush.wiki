@@ -429,5 +429,43 @@ Generator name node
 Generator and tasks after shifting [ 'blah' ]
 ```
 
+#### Algorithm if generator is not specified
 
+If a generator is not specified
+  If a version flag is specifed => show version information & exit
+  Otherwise => log all generators & exit
 
+```js
+if (!generatorName) {
+  if (versionFlag) {
+    log(slushPackage.version);
+  } else {
+    logGenerators(getAllGenerators());
+  }
+  process.exit(0);
+}
+```
+
+#### Algorithm if generator is specified
+
+  If generator is specified, but it is not found to be installed => Show error message and exit with error code.
+
+```js
+var generator = getGenerator(generatorName);
+console.log('generator', generator);
+
+if (!generator) {
+  log(chalk.red('No generator by name: "' + generatorName + '" was found!'));
+  log(chalk.red('Try installing it with `npm install -g slush-' + generatorName + '` first.'));
+  process.exit(1);
+}
+```js
+
+Let's say we try to scaffold off of slush-angular. But slush-angular is not installed.
+
+```sh
+$ slush angular
+generator undefined
+[slush] No generator by name: "angular" was found!
+[slush] Try installing it with `npm install -g slush-angular` first.
+```
