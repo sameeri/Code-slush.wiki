@@ -526,6 +526,7 @@ Next let's look at handleArguments to better understand what's going on!
 
 > Otherwise, require gulp and run start method and pass the task to run. If a task is specified, that will be run, otherwise default will be run.
 
+
 ```js
 function handleArguments(env) {
 
@@ -581,3 +582,4 @@ function handleArguments(env) {
 }
 ```
 
+> Note : The current slush uses version 0.10.0 of liftoff. The current version is 2.0.3. The API has changed since then. In v 0.10.0, the launch() method takes in a callback as the first argument and an argv as the second argument as is seen in slush's code. 
