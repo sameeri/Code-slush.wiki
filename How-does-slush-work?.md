@@ -475,6 +475,8 @@ generator undefined
 > If a generator is specified and it is found, create a new instance of [liftoff]() and launch it with context.
 
 
+
+
 ```js
 // Setting cwd and slushfile dir:
 argv.cwd = process.cwd();
@@ -514,8 +516,10 @@ We are setting up liftoff with the object
 ```
 
 That means, `gulp` module and `slushfile` module are necessary and we expect them to be found in the generator being run. 
-
 Next let's look at handleArguments to better understand what's going on!
+
+> Note : The current slush uses version 0.10.0 of liftoff. The current version is 2.0.3. The API has changed since then. In v 0.10.0, the launch() method takes in a callback as the first argument and an argv as the second argument as is seen in slush's code. 
+
 
 #### Generator is found and -v, -T are mentioned.
 > If a generator is specified and it is found, in addition to slush's version, log the generator version as well & quit.
@@ -581,5 +585,3 @@ function handleArguments(env) {
   });
 }
 ```
-
-> Note : The current slush uses version 0.10.0 of liftoff. The current version is 2.0.3. The API has changed since then. In v 0.10.0, the launch() method takes in a callback as the first argument and an argv as the second argument as is seen in slush's code. 
