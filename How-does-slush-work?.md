@@ -113,11 +113,286 @@ $ slush node
 
 slush finds the generator and tries to run it. Awesome! Let's go find out how.
 
+To learn about slush let's clone slush first and run `npm link`. 
+
+```sh
+$ git clone https://github.com/slushjs/slush.git
+Cloning into 'slush'...
+remote: Counting objects: 2109, done.
+remote: Total 2109 (delta 0), reused 0 (delta 0), pack-reused 2109
+Receiving objects: 100% (2109/2109), 521.32 KiB | 0 bytes/s, done.
+Resolving deltas: 100% (1153/1153), done.
+Checking connectivity... done.
+
+$ npm link
+```
+
+We can now make modifications to the code locally, and see slush's behavior.
+
 The file in the codebase that we are interested in is [bin/slush.js](https://github.com/slushjs/slush/blob/master/bin/slush.js). 
 
 I do a little code organization to make it apparent in which order the functions are first invoked.
 
 ```js
+#!/usr/bin/env node
 
+'use strict';
+var gutil = require('gulp-util');
+var prettyTime = require('pretty-hrtime');
+var glob = require('glob');
+var path = require('path');
+var chalk = require('chalk');
+var archy = require('archy');
+var Liftoff = require('liftoff');
+var taskTree = require('../lib/taskTree');
+var log = require('../lib/log');
+var slushPackage = require('../package');
+
+
+var argv = require('minimist')(process.argv.slice(2));
+
+var versionFlag = argv.v || argv.version;
+var params = argv._.slice();
+
+var generatorAndTasks = params.length ? params.shift().split(':') : [];
+var generatorName = generatorAndTasks.shift();
+
+if (!generatorName) {
+  if (versionFlag) {
+    log(slushPackage.version);
+  } else {
+    logGenerators(getAllGenerators());
+  }
+  process.exit(0);
+}
+
+var generator = getGenerator(generatorName);
+
+if (!generator) {
+  log(chalk.red('No generator by name: "' + generatorName + '" was found!'));
+  log(chalk.red('Try installing it with `npm install -g slush-' + generatorName + '` first.'));
+  process.exit(1);
+}
+
+// Setting cwd and slushfile dir:
+argv.cwd = process.cwd();
+argv.slushfile = path.join(generator.path, 'slushfile.js');
+argv._ = generatorAndTasks;
+
+var cli = new Liftoff({
+  processTitle: 'slush',
+  moduleName: 'gulp',
+  configName: 'slushfile'
+  // completions: require('../lib/completion') FIXME
+});
+
+cli.on('require', function(name) {
+  gutil.log('Requiring external module', chalk.magenta(name));
+});
+
+cli.on('requireFail', function(name) {
+  gutil.log(chalk.red('Failed to load external module'), chalk.magenta(name));
+});
+
+cli.launch(handleArguments, argv);
+
+
+function logGenerators(generators) {
+  var tree = {
+    label: 'Installed generators',
+    nodes: generators.map(function (gen) {
+      return {label: gen.name + (gen.pkg.version ? chalk.grey(' (' + gen.pkg.version + ')') : '')};
+    })
+  };
+  archy(tree).split('\n').forEach(function(v) {
+    if (v.trim().length === 0) return;
+    log(v);
+  });
+}
+
+
+function getAllGenerators () {
+  return findGenerators(getModulesPaths());
+}
+
+function findGenerators (searchpaths) {
+  return searchpaths.reduce(function (arr, searchpath) {
+    return arr.concat(glob.sync('{@*/,}slush-*', {cwd: searchpath, stat: true}).map(function (match) {
+      var generator = 
+          {
+              path: path.join(searchpath, match), 
+              name: match.replace(/(?:@[\w]+[\/|\\]+)?slush-/, ""), 
+              pkg: {}
+          };
+      try {
+        generator.pkg = require(path.join(searchpath, match, 'package.json'));
+      } catch (e) {
+      }
+      return generator;
+    }));
+  }, []);
+}
+
+function getModulesPaths () {
+  if (process.env.NODE_ENV === 'test') {
+    return [path.join(__dirname, '..', 'test')];
+  }
+  var sep = (process.platform === 'win32') ? ';' : ':';
+  var paths = [];
+
+  if (process.env.NODE_PATH) {
+    paths = paths.concat(process.env.NODE_PATH.split(sep));
+  } else {
+    if (process.platform === 'win32') {
+      paths.push(path.join(process.env.APPDATA, 'npm', 'node_modules'));
+    } else {
+      paths.push('/usr/lib/node_modules');
+    }
+  }
+
+  paths.push(path.join(__dirname, '..', '..'));
+  paths.push.apply(paths, require.main.paths);
+  return paths.filter(function(path, index, all){
+    return all.lastIndexOf(path) === index;
+  });
+}
+
+function getGenerator (name) {
+  return getAllGenerators().filter(function (gen) {
+    return gen.name === name;
+  })[0];
+}
+
+function handleArguments(env) {
+
+  console.log("Environment that liftoff provides", env);
+    
+  var argv = env.argv;
+  var tasksFlag = argv.T || argv.tasks;
+  var tasks = argv._;
+  var toRun = tasks.length ? tasks : ['default'];
+  var args = params;
+
+  if (versionFlag) {
+    log(slushPackage.version);
+    if (env.modulePackage) {
+      gutil.log(env.modulePackage.version);
+    }
+    if (generator.pkg.version) {
+      console.log('[' + chalk.green('slush-' + generator.name) + '] ' + generator.pkg.version);
+    }
+    process.exit(0);
+  }
+
+  if (!env.modulePath) {
+    gutil.log(chalk.red('No local gulp install found in'), chalk.magenta(generator.path));
+    log(chalk.red('This is an issue with the `slush-' + generator.name + '` generator'));
+    process.exit(1);
+  }
+
+  if (!env.configPath) {
+    log(chalk.red('No slushfile found'));
+    log(chalk.red('This is an issue with the `slush-' + generator.name + '` generator'));
+    process.exit(1);
+  }
+
+  require(env.configPath);
+  log('Using slushfile', chalk.magenta(env.configPath));
+
+  var gulpInst = require(env.modulePath);
+  gulpInst.args = args;
+  logEvents(generator.name, gulpInst);
+
+  if (process.cwd() !== env.cwd) {
+    process.chdir(env.cwd);
+    gutil.log('Working directory changed to', chalk.magenta(env.cwd));
+  }
+
+  process.nextTick(function() {
+    if (tasksFlag) {
+      return logTasks(generator.name, gulpInst);
+    }
+    gulpInst.start.apply(gulpInst, toRun);
+  });
+}
+
+function logTasks(name, localGulp) {
+  var tree = taskTree(localGulp.tasks);
+  tree.label = 'Tasks for generator ' + chalk.magenta(name);
+  archy(tree).split('\n').forEach(function(v) {
+    if (v.trim().length === 0) return;
+    gutil.log(v);
+  });
+}
+
+// wire up logging events
+function logEvents(name, gulpInst) {
+  gulpInst.on('task_start', function(e) {
+    gutil.log('Starting', "'" + chalk.cyan(name + ':' + e.task) + "'...");
+  });
+
+  gulpInst.on('task_stop', function(e) {
+    var time = prettyTime(e.hrDuration);
+    gutil.log('Finished', "'" + chalk.cyan(name + ':' + e.task) + "'", 'after', chalk.magenta(time));
+  });
+
+  gulpInst.on('task_err', function(e) {
+    var msg = formatError(e);
+    var time = prettyTime(e.hrDuration);
+    gutil.log("'" + chalk.cyan(name + ':' + e.task) + "'", 'errored after', chalk.magenta(time), chalk.red(msg));
+  });
+
+  gulpInst.on('task_not_found', function(err) {
+    log(chalk.red("Task '" + err.task + "' was not defined in `slush-" + name + "` but you tried to run it."));
+    process.exit(1);
+  });
+
+  gulpInst.on('stop', function () {
+    log('Scaffolding done');
+  });
+}
+
+// format orchestrator errors
+function formatError(e) {
+  if (!e.err) return e.message;
+  if (e.err.message) return e.err.message;
+  return JSON.stringify(e.err);
+}
 ```
 
+We shall take everything in parts.
+ 
+#### slush as a node cli
+
+Since slush is a cli, we have seen that the package.json's bin property contains a reference to bin/slush.js. Also the slush.js starts with the interpreter directive, the shebang line.
+
+```js
+#!/usr/bin/env node
+```
+
+References:
+
+* [Building a CLI with npm](http://blog.npmjs.org/post/118810260230/building-a-simple-command-line-tool-with-npm)
+* [package.json reference](https://docs.npmjs.com/files/package.json)
+* [An interactive guide to package.json](http://browsenpm.org/package.json)
+
+
+#### Parsing command line arguments
+To parse the command line arguments, slush uses [minimist](https://github.com/substack/minimist).
+
+```js
+var argv = require('minimist')(process.argv.slice(2));
+
+console.log('process.argv', process.argv);
+console.log('minimist argv', argv);
+```
+
+`process.argv` gives us the command line arguments. This is an array, and the first two elements are
+
+```js
+var versionFlag = argv.v || argv.version;
+var params = argv._.slice();
+console.log('params', params);
+var generatorAndTasks = params.length ? params.shift().split(':') : [];
+var generatorName = generatorAndTasks.shift();
+```
