@@ -459,7 +459,7 @@ if (!generator) {
   log(chalk.red('Try installing it with `npm install -g slush-' + generatorName + '` first.'));
   process.exit(1);
 }
-```js
+```
 
 Let's say we try to scaffold off of slush-angular. But slush-angular is not installed.
 
