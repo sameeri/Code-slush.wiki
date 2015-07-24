@@ -2,6 +2,10 @@ Let's create a slush generator!
 
 When you run slush <generator-name>:
 
+``` 
+slush <generator-name>
+```
+
 We know how slush tries to find generators. 
 
 * It looks at the global node modules path. 
