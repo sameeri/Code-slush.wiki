@@ -21,6 +21,8 @@ And for execution:
 
 That's all we need to know to get started with a slush-generator.
 
+So to create a slush generator, 
+
 * Name the folder your generator resides in slush-<generatorname>.
 * Have a slushfile.js
 * Install gulp as a dependency.
