@@ -22,5 +22,5 @@ That's all we need to know to get started with a slush-generator.
 * Install gulp as a dependency.
 * Require gulp in the slushfile and have atleast one gulp task in the slushfile. This task should be named default.
 
-> slush just runs gulp. slushfile is just a gulp file with gulp tasks. The default task is the generator task.
+> slush just runs gulp. slushfile is just a file with gulp tasks. The default task is the generator task.
 
