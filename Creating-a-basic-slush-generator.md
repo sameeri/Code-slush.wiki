@@ -166,14 +166,30 @@ gulp.task('default', function (done) {
 });
 ```
 
-If we install our dependencies and run our slush generator yet again,
-
-```sh
-$ npm install gulp-install gulp-conflict gulp-template inquirer --save-dev
-$
-```
 
 Using inquirer, we ask questions. Inquirer constructs an `answers` object that we pass to gulp-template plugin. Since we have the projectName property associated with the template file, the plugin can write out our project name.
 
 Here, we do not even need to use gulp-install, but is included for a complete example.
+
+If we install our dependencies and run our slush generator yet again,
+
+```sh
+$ npm install gulp-install gulp-conflict gulp-template inquirer --save-dev
+
+$ slush basic-generator
+[slush] Using slushfile c:\Program Files\nodejs\node_modules\slush-basic-generat
+or\slushfile.js
+[12:16:22] Starting 'basic-generator:default'...
+? What is the project name?  Gladiator
+? Continue? Yes
+[12:16:28] [conflict] Creating README.md
+[12:16:28] Finished 'basic-generator:default' after 5.26 s
+[slush] Scaffolding done
+
+$ ls
+README.md
+
+```
+
+Gladiator should be written out to the README.md file! Awesomeness.
 
