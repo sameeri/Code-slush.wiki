@@ -4,6 +4,7 @@ Welcome to the Code-slush wiki! We would like to understand `slush` and try to c
 * [Slush Internals - How does slush work?](https://github.com/sameeri/Code-slush/wiki/How-does-slush-work%3F)
 * [How does slush find generators?](https://github.com/sameeri/Code-slush/wiki/How-does-slush-find-generators%3F)
 * [Creating a basic slush generator](https://github.com/sameeri/Code-slush/wiki/Creating-a-basic-slush-generator)
+* [Understanding Templating](https://github.com/sameeri/Code-slush/wiki/Templating)
 * [Templating common project files]()
 * [Using the "generator" generator]()
 
