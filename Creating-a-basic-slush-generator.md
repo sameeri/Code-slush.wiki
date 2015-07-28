@@ -192,10 +192,3 @@ README.md
 ```
 
 Gladiator should be written out to the README.md file! Awesomeness.
-
-#### Resources
-
-gulp's streaming philosophy and inquirer are just the components that we should be aware of in writing a slush generator! Couple of my resources are included here if you want to know more about them.
-
-* [Inquirer](https://github.com/sameeri/Code-Inquirer/wiki)
-* [Gulp](https://github.com/sameeri/Code-gulp/wiki)
