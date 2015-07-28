@@ -7,9 +7,9 @@ Welcome to the Code-slush wiki! We would like to understand `slush` and try to c
 * [Templating common project files]()
 * [Using the "generator" generator]()
 
-References:
+#### References:
 
-* http://joakimbeng.eu01.aws.af.cm/slush-replacing-yeoman-with-gulp/
+* [slush - Replacing yeoman with gulp](http://joakimbeng.eu01.aws.af.cm/slush-replacing-yeoman-with-gulp/)
 
 #### Resources
 
