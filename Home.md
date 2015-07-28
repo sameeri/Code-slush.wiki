@@ -10,3 +10,10 @@ Welcome to the Code-slush wiki! We would like to understand `slush` and try to c
 References:
 
 * http://joakimbeng.eu01.aws.af.cm/slush-replacing-yeoman-with-gulp/
+
+#### Resources
+
+gulp's streaming philosophy and inquirer are just the components that we should be aware of in writing a slush generator! Couple of my resources are included here if you want to know more about them.
+
+* [Inquirer](https://github.com/sameeri/Code-Inquirer/wiki)
+* [Gulp](https://github.com/sameeri/Code-gulp/wiki)
