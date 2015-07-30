@@ -29,7 +29,7 @@ So when building a scaffolding utility for a certain kind of project, you establ
 
 #### Common project files
 
-Some common project files i've seen in the JS world.
+Some common project files that you would see in the JS world.
 
  * .editorconfig
  * .gitignore
@@ -38,7 +38,6 @@ Some common project files i've seen in the JS world.
  * .npmignore
  * travis.yml
  * gulpfile.js
- * protractor-conf.js
 
 #### Templating project files
 
