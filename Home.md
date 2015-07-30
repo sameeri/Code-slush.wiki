@@ -1,5 +1,7 @@
 Welcome to the Code-slush wiki! We would like to understand `slush` and try to create generators.
 
+* The art of slush *
+
 * [What is slush?](https://github.com/sameeri/Code-slush/wiki/Getting-to-know-slush)
 * [Slush Internals - How does slush work?](https://github.com/sameeri/Code-slush/wiki/How-does-slush-work%3F)
 * [How does slush find generators?](https://github.com/sameeri/Code-slush/wiki/How-does-slush-find-generators%3F)
