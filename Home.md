@@ -22,3 +22,7 @@ gulp's streaming philosophy and inquirer are just the components that we should 
 
 * [Gulp](https://github.com/sameeri/Code-gulp/wiki)
 * [Inquirer](https://github.com/sameeri/Code-Inquirer/wiki)
+
+A slush-like tool is Yeoman. Read about Yeoman.
+
+* [Yeoman](https://github.com/sameeri/Code-Yeoman/wiki)
