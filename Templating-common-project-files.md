@@ -4,9 +4,9 @@ A code project would have
  * Code files
  * Project files
 
-Depending on the type of project you create - a module/library, a Web Api, a full stack web application, a CLI, a mobile application:
+Depending on the type of project you create - a module/library, a Web Api, a full stack web application, a CLI, a mobile application, a desktop app, an embedded program:
 
-* You would choose suitable frameworks, libraries and tools.
+* You would choose suitable language, frameworks, libraries and tools.
 * You would setup a project structure. 
 
 Also depending on the type of process/workflow, you have choices of tools, and based on the choice you made, you could end up having certain types of files in your project structure.
