@@ -15,9 +15,9 @@ To summarize:
 #### About slush generators
 
 * A slush generator is an npm package.
-* It follows the convention of `slush-<packageName>' as the package name. (`name` property of the package.json)
+* It follows the convention of `slush-<packageName>` as the package name. (`name` property of the package.json)
 * It contains a `slushfile.js` 
-* The `package.json' has `slushgenerator` as a keyword.
+* The `package.json` has `slushgenerator` as a keyword.
 * `gulp` should be mentioned as a `dependency`
 * Slush generators need to be installed as global npm modules, because slush tries to find it at the global level.
 
@@ -46,7 +46,7 @@ Use the following node modules to behave like a yeoman generator.
 |-------|--------|
 |`npm install -g slush`|Install slush|
 |`slush`|List all installed slush generators|
-|`slush -v`, 'slush --version'|Get slush version info|
+|`slush -v`, `slush --version`|Get slush version info|
 |`slush <generator>`|Run an installed slush generator|
 |`slush <generator>[:<tasks>] [<args>]`|Run a task, ex: slush goSlush : AwesomeComponent|
 
