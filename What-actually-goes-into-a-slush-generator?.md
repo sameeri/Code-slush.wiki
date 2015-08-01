@@ -63,7 +63,7 @@ gulp.task('default', function (done) {
 
 Since, gulp is based on streams, a nice chain can be formed describing the pipeline.
 
-`You fetch your template files` >> `Run it through the template plugin` >> `Resolve any conflicts` >> ``Write the files to a destination` >> `Install dependencies` >> `Notify that you are done`.
+`Fetch template files` >> `Run it through the template plugin` >> `Resolve any conflicts` >> ``Write the files to a destination` >> `Install dependencies` >> `Notify task completion`.
 
  
 
