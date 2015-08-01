@@ -21,7 +21,13 @@ We would like to understand `slush` and how to create `slush generators`.
 
 #### Resources
 
+##### Slush
 * [Slush on GitHub](https://github.com/slushjs/slush)
+
+##### Generators
+
+There are many slush generators available already. Before you create your own generator, make sure you are not trying to do something that already exists. Then, you can just use it. Also, look at various generators and their code bases and project structures. This is a highly `opinionated` subject area.
+
 * [Slush generators Catalog](http://slushjs.github.io/generators/#/)
 
 ###### My Writings
@@ -31,10 +37,9 @@ gulp's streaming philosophy and inquirer are just the components that we should 
 * [Gulp](https://github.com/sameeri/Code-gulp/wiki)
 * [Inquirer](https://github.com/sameeri/Code-Inquirer/wiki)
 
-A slush-like tool is Yeoman. Read about Yeoman.
+A slush-like tool is Yeoman. It's more popular and has many generators. Read about Yeoman.
 
 * [Yeoman](https://github.com/sameeri/Code-Yeoman/wiki)
-
 
 ###### From the web
 
