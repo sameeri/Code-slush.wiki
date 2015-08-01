@@ -70,6 +70,31 @@ $ ls
 
 I take a second to look at the various files generated. There are essentially project files, a templates directory with nothing in it, and the slushfile.
 
+###### Code files
+
+|Code file|template in source|
+|---------|------------------|
+|slushfile.js|https://github.com/chrisenytc/slush-generator/blob/master/templates/slushfile.js|
+
+###### Project files
+
+|Project file|template in source|
+|------------|------------------|
+|package.json|https://github.com/chrisenytc/slush-generator/blob/master/templates/package.json|
+|travis.yml|https://github.com/chrisenytc/slush-generator/blob/master/templates/_travis.yml|
+
+|Project file|template in source|
+|------------|------------------|
+|BSD License|https://github.com/chrisenytc/slush-generator/blob/master/templates/LICENSE_BSD|
+|MIT License|https://github.com/chrisenytc/slush-generator/blob/master/templates/LICENSE_MIT|
+
+|Project file|template in source|
+|------------|------------------|
+|README.md|https://github.com/chrisenytc/slush-generator/blob/master/templates/README.md|
+|Contribution Guide|https://github.com/chrisenytc/slush-generator/blob/master/templates/CONTRIBUTING.md|
+|Change log|https://github.com/chrisenytc/slush-generator/blob/master/templates/CHANGELOG|
+
+
 The slushfile.js contents:
 
 ```js
@@ -180,33 +205,6 @@ gulp.task('default', function (done) {
 ```
 
 Most of the code looks like that of [sample slushfile](https://github.com/slushjs/slush#sample-slushfile). The questions seem to setup the `package.json`. 
-
-
-###### Code files
-
-|Code file|template in source|
-|---------|------------------|
-|slushfile.js|https://github.com/chrisenytc/slush-generator/blob/master/templates/slushfile.js|
-
-###### Project files
-
-|Project file|template in source|
-|------------|------------------|
-|package.json|https://github.com/chrisenytc/slush-generator/blob/master/templates/package.json|
-|travis.yml|https://github.com/chrisenytc/slush-generator/blob/master/templates/_travis.yml|
-
-|Project file|template in source|
-|------------|------------------|
-|BSD License|https://github.com/chrisenytc/slush-generator/blob/master/templates/LICENSE_BSD|
-|MIT License|https://github.com/chrisenytc/slush-generator/blob/master/templates/LICENSE_MIT|
-
-|Project file|template in source|
-|------------|------------------|
-|README.md|https://github.com/chrisenytc/slush-generator/blob/master/templates/README.md|
-|Contribution Guide|https://github.com/chrisenytc/slush-generator/blob/master/templates/CONTRIBUTING.md|
-|Change log|https://github.com/chrisenytc/slush-generator/blob/master/templates/CHANGELOG|
-
-
 
 
 
