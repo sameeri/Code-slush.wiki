@@ -181,14 +181,32 @@ gulp.task('default', function (done) {
 
 Most of the code looks like that of [sample slushfile](https://github.com/slushjs/slush#sample-slushfile). The questions seem to setup the `package.json`. 
 
+
+##### Code
+
+|Code file|template in source|
+|---------|------------------|
+|slushfile.js|https://github.com/chrisenytc/slush-generator/blob/master/templates/slushfile.js|
+
+###### Project files
+
 |Project file|template in source|
+|------------|------------------|
 |package.json|https://github.com/chrisenytc/slush-generator/blob/master/templates/package.json|
-|https://github.com/chrisenytc/slush-generator/blob/master/templates/README.md|
-|https://github.com/chrisenytc/slush-generator/blob/master/templates/CHANGELOG|
-|https://github.com/chrisenytc/slush-generator/blob/master/templates/CONTRIBUTING.md|
 |https://github.com/chrisenytc/slush-generator/blob/master/templates/_travis.yml|
-|https://github.com/chrisenytc/slush-generator/blob/master/templates/slushfile.js|
+
+|Project file|template in source|
+|------------|------------------|
 |https://github.com/chrisenytc/slush-generator/blob/master/templates/LICENSE_BSD|
 |https://github.com/chrisenytc/slush-generator/blob/master/templates/LICENSE_MIT|
+
+|Project file|template in source|
+|------------|------------------|
+||https://github.com/chrisenytc/slush-generator/blob/master/templates/README.md|
+|https://github.com/chrisenytc/slush-generator/blob/master/templates/CONTRIBUTING.md|
+|https://github.com/chrisenytc/slush-generator/blob/master/templates/CHANGELOG|
+
+
+
 
 
