@@ -5,6 +5,8 @@ We would like to understand `slush` and how to create `slush generators`.
 *The art of slush*
 
 * [What is slush?](https://github.com/sameeri/Code-slush/wiki/Getting-to-know-slush)
+* [What is Scaffolding?](https://github.com/sameeri/Code-Yeoman/wiki/Scaffolding)
+* [How to think about project generators and scaffolding](https://github.com/sameeri/Code-Yeoman/wiki/How-to-think-about-project-generators-and-scaffolding%3F)
 * [Slush Internals - How does slush work?](https://github.com/sameeri/Code-slush/wiki/How-does-slush-work%3F)
 * [How does slush find generators?](https://github.com/sameeri/Code-slush/wiki/How-does-slush-find-generators%3F)
 * [Creating a basic slush generator](https://github.com/sameeri/Code-slush/wiki/Creating-a-basic-slush-generator)
@@ -44,5 +46,4 @@ A slush-like tool is Yeoman. Read about Yeoman.
 
 * http://simiansblog.com/2015/04/05/Organizing-A-Slush-Generator-Part-1/
 * http://simiansblog.com/2015/04/24/Organizing-A-Slush-Generator-Part-2/
-
 
