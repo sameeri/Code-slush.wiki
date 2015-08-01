@@ -68,7 +68,7 @@ $ cd templates
 $ ls
 ```
 
-I take a second to look at the various files generated. There are essentially `project files`, a templates directory with nothing in it, and the `slushfile`.
+I take a second to look at the various files generated. There are essentially project files, a templates directory with nothing in it, and the slushfile.
 
 The slushfile.js contents:
 
@@ -182,7 +182,7 @@ gulp.task('default', function (done) {
 Most of the code looks like that of [sample slushfile](https://github.com/slushjs/slush#sample-slushfile). The questions seem to setup the `package.json`. 
 
 
-##### Code
+###### Code files
 
 |Code file|template in source|
 |---------|------------------|
