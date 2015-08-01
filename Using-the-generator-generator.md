@@ -6,6 +6,6 @@ A slush generator is a `node module`. It's a very specific type of node module. 
 
 You create a generator, and `npm publish` it and voila, the whole world can use your generator to scaffold their projects now. 
 
-Luckily, a very good [generator-generator](https://www.npmjs.com/package/slush-generator) already exists.
+Do I have to write a new `generator-generator` then? No, luckily for us, a very good [generator-generator](https://www.npmjs.com/package/slush-generator) already exists. You could use this, if you like it.
 
 Let's go ahead and use this generator and see how it spits up a `generator` code-base.
