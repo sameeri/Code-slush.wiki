@@ -193,18 +193,18 @@ Most of the code looks like that of [sample slushfile](https://github.com/slushj
 |Project file|template in source|
 |------------|------------------|
 |package.json|https://github.com/chrisenytc/slush-generator/blob/master/templates/package.json|
-|https://github.com/chrisenytc/slush-generator/blob/master/templates/_travis.yml|
+|travis.yml|https://github.com/chrisenytc/slush-generator/blob/master/templates/_travis.yml|
 
 |Project file|template in source|
 |------------|------------------|
-|https://github.com/chrisenytc/slush-generator/blob/master/templates/LICENSE_BSD|
-|https://github.com/chrisenytc/slush-generator/blob/master/templates/LICENSE_MIT|
+|BSD License|https://github.com/chrisenytc/slush-generator/blob/master/templates/LICENSE_BSD|
+|MIT License|https://github.com/chrisenytc/slush-generator/blob/master/templates/LICENSE_MIT|
 
 |Project file|template in source|
 |------------|------------------|
-||https://github.com/chrisenytc/slush-generator/blob/master/templates/README.md|
-|https://github.com/chrisenytc/slush-generator/blob/master/templates/CONTRIBUTING.md|
-|https://github.com/chrisenytc/slush-generator/blob/master/templates/CHANGELOG|
+|README.md|https://github.com/chrisenytc/slush-generator/blob/master/templates/README.md|
+|Contribution Guide|https://github.com/chrisenytc/slush-generator/blob/master/templates/CONTRIBUTING.md|
+|Change log|https://github.com/chrisenytc/slush-generator/blob/master/templates/CHANGELOG|
 
 
 
