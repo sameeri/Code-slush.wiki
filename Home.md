@@ -2,7 +2,7 @@ Welcome to the Code-slush wiki!
 
 We would like to understand `slush` and how to create `slush generators`.
 
-*The art of slush*
+#### *The art of slush*
 
 * [What is slush?](https://github.com/sameeri/Code-slush/wiki/Getting-to-know-slush)
 * [What is Scaffolding?](https://github.com/sameeri/Code-Yeoman/wiki/Scaffolding)
