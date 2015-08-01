@@ -13,6 +13,7 @@ We would like to understand `slush` and how to create `slush generators`.
 * [Understanding Templating](https://github.com/sameeri/Code-slush/wiki/Templating)
 * [Templating common project files](https://github.com/sameeri/Code-slush/wiki/Templating-common-project-files)
 * [Using the "generator" generator]()
+* [Inquirer](https://github.com/sameeri/Code-Yeoman/wiki/Inquirer.js)
 
 #### References:
 
