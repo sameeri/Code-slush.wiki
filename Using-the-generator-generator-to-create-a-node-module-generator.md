@@ -221,7 +221,7 @@ This is a brainstorming session for code organization & best practices.
 
 I came up with this list of files for our node module.
 
-* `.editorconfig`
+*`.editorconfig`*
 
 http://editorconfig.org/ 
 
@@ -229,24 +229,24 @@ Different users use different environments to work with JS files. My own team at
 
 The .editorconfig file will make sure that there's consistency despite the choice made for an editor.
 
-* `.gitignore`
-
 * `gulpfile`
 
 Since a node module is code, we want to use a gulpfile for the build process. The gulpfile itself could have 2 tasks. `jsHint` and `mocha` based tests, thus establishing that we care for code, and code needs tests, and we write tests.
 
 **Note that mocha is a choice i am making. A generator could give multiple choices for a testing framework.**
 
-* `travis.yml`
+*`travis.yml`*
 
 [Travis CI](http://docs.travis-ci.com/user/getting-started/) is a Continuous Integration environment for github. projects. We want to know whether our build process is successful, and having an external environment.
 
-* `README.md` 
-
-* `index.js`
+*`index.js`*
 
 Our code file. 
 
-* `test/indexSpec.js`
+*`test/indexSpec.js`*
 
 And our test file.
+
+*`README.md`*
+*`.gitignore`*
+*`package..json`*
