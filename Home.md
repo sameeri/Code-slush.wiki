@@ -48,7 +48,7 @@ A slush-like tool is Yeoman. It's more popular and has many generators. Read abo
 * http://thejackalofjavascript.com/building-slush-generator/
 * http://simiansblog.com/2015/03/29/lets-make-a-basic-slush-generator/
 
-**Code Organization**
+**Slush Generator Code Organization**
 
 * http://simiansblog.com/2015/04/05/Organizing-A-Slush-Generator-Part-1/
 * http://simiansblog.com/2015/04/24/Organizing-A-Slush-Generator-Part-2/
