@@ -1,10 +1,16 @@
 Let's say you work in the JavaScript world, and you are an `expert` in working with various frameworks. You look at the [slush generator catalog](http://slushjs.github.io/generators/#/) and the existing generators do not meet your expectations, needs. 
 
-On a Sunday, you get sufficient coffee and at a stretch set out to create 50 types of slush generators. After the first two generators, you realize that since a slush generator project is a type of `code project`, it's a very good use case to have a slush generator to create other slush generators. You setup a pattern and write the slush generator-generator first and then your task of creating the 50 generators becomes much simpler. You reduce the `project setup overhead time` dramatically and at the end of the day pat yourself on the back.
+On a Sunday, you get sufficient coffee and at a stretch set out to create 50 types of slush generators.
 
-A slush generator is a `node module`. It's a very specific type of node module. People don't require it and use it their application. They install it and run it with slush.
+So you first set up the workflow. You ask yourself: "What do I need to do for a new generator?"
 
-You create a generator, and `npm publish` it and voila, the whole world can use your generator to scaffold their projects now. 
+* Make a repository for your generator on github. 
+* Write your code. 
+* Test it locally. 
+* npm publish it. 
+* The whole world can now use your generator. 
+
+After the first two generators, you realize that since a slush generator project is a type of `code project`, it's a very good use case to have a slush generator to create other slush generators. You setup a pattern and write the slush generator-generator first and then your task of creating the 50 generators becomes much simpler. You reduce the `project setup overhead time` dramatically and at the end of the day pat yourself on the back.
 
 Do I have to write a new `generator-generator` then? No, luckily for us, a very good [generator-generator](https://www.npmjs.com/package/slush-generator) already exists. You could use this, if you like it.
 
@@ -16,13 +22,39 @@ Let's install the slush `generator` generator globally.
 $ npm install -g slush-generator
 ```
 
-Let us say we want to build a `node module generator`. There already is a [slush-node](https://www.npmjs.com/package/slush-node) but we want to make our own. Let's call it `slush-node-module`.
-So that people can use it as `slush node-module` and create their node module.
+###### Identifying the goal
+
+We want to build a `node module generator`. There already is a [slush-node](https://www.npmjs.com/package/slush-node) but we want to make our own. 
+
+A slush generator is a `node module`. It's a very specific type of node module. People don't require it and use it their application. They install it and run it with slush.
+
+You create a generator, and `npm publish` it and voila, the whole world can use your generator to scaffold their projects now. We will do that ourselves.
+
+###### Naming
+
+We need a name for our generator. How are people going to use it? 
+
+Let's say we want to call it `slush-node-module`.
+
+People can use it as `slush node-module` and create their node modules.
+
+We could check http://slushjs.github.io/generators/#/ is a generator by this name already exists.
+
+No, it doesn't? Good.
+
+###### Setting up a git repository
+
+Next, i create a github repository with the name i want to use for my generator.
+I initialize it with a `README.md`, and choose `MIT` as my license type.
+Great. I clone it on my machine to get started.
 
 ```sh
-$ mkdir slush-node-module
+$ git clone git@github.com:sameeri/slush-node-module.git
 $ cd slush-node-module
 ```
+###### Create the generator
+
+Awesome, now we are ready to rock and roll!!!
 
 I run the slush `generator` generator and answer the questions. Most of them i default out. Just fill in the description.
 
@@ -174,8 +206,15 @@ gulp.task('default', function (done) {
 });
 
 ```
+###### Observations
 
-Most of the code looks like that of [sample slushfile](https://github.com/slushjs/slush#sample-slushfile). The questions seem to setup the `package.json` for generator.
+Most of the code looks like that of [sample slushfile](https://github.com/slushjs/slush#sample-slushfile). The only differences are
+ * It has a defaults object and shows how we can grab username, working directory. 
+ * It pulls out the questions object into it's own variable.
+ * The questions seem to setup the `package.json` for our generator, which is great.
+ * It uses gulp-rename in the pipeline to rename files.
+
+Awesome, we are ready to create our node-module generator.
 
 
 
