@@ -42,7 +42,7 @@ We could check http://slushjs.github.io/generators/#/ is a generator by this nam
 
 No, it doesn't? Good.
 
-###### Setting up a git repository
+#### Setting up a git repository
 
 Next, i create a github repository with the name i want to use for my generator.
 I initialize it with a `README.md`, and choose `MIT` as my license type.
@@ -52,7 +52,7 @@ Great. I clone it on my machine to get started.
 $ git clone git@github.com:sameeri/slush-node-module.git
 $ cd slush-node-module
 ```
-###### Create the generator
+#### Scaffolding the generator from `slush-generator`
 
 Awesome, now we are ready to rock and roll!!!
 
@@ -214,9 +214,39 @@ Most of the code looks like that of [sample slushfile](https://github.com/slushj
  * The questions seem to setup the `package.json` for our generator, which is great.
  * It uses gulp-rename in the pipeline to rename files.
 
-Awesome, we are ready to create our node-module generator.
+#### Thinking about templates
 
+Now the fun part. What do we want to give a developer when they scaffold off from our generator?
+This is a brainstorming session for code organization & best practices.
 
+I came up with this list of files for our node module.
 
+* `.editorconfig`
 
+http://editorconfig.org/ 
 
+Different users use different environments to work with JS files. My own team at work uses Brackets, Webstorm, Atom, vim.. Within a team, we want consistency.
+
+The .editorconfig file will make sure that there's consistency despite the choice made for an editor.
+
+* `.gitignore`
+
+* `gulpfile`
+
+Since a node module is code, we want to use a gulpfile for the build process. The gulpfile itself could have 2 tasks. `jsHint` and `mocha` based tests, thus establishing that we care for code, and code needs tests, and we write tests.
+
+**Note that mocha is a choice i am making. A generator could give multiple choices for a testing framework.**
+
+* `travis.yml`
+
+[Travis CI](http://docs.travis-ci.com/user/getting-started/) is a Continuous Integration environment for github. projects. We want to know whether our build process is successful, and having an external environment.
+
+* `README.md` 
+
+* `index.js`
+
+Our code file. 
+
+* `test/indexSpec.js`
+
+And our test file.
