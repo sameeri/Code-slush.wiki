@@ -229,7 +229,7 @@ Different users use different environments to work with JS files. My own team at
 
 The .editorconfig file will make sure that there's consistency despite the choice made for an editor.
 
-* `gulpfile`
+*`gulpfile`*
 
 Since a node module is code, we want to use a gulpfile for the build process. The gulpfile itself could have 2 tasks. `jsHint` and `mocha` based tests, thus establishing that we care for code, and code needs tests, and we write tests.
 
@@ -249,4 +249,4 @@ And our test file.
 
 *`README.md`*
 *`.gitignore`*
-*`package..json`*
+*`package.json`*
