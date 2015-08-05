@@ -219,9 +219,10 @@ Most of the code looks like that of [sample slushfile](https://github.com/slushj
 Now the fun part. What do we want to give a developer when they scaffold off from our generator?
 This is a brainstorming session for code organization & best practices.
 
-I came up with this list of files for our node module.
+I came up with this list of files for our node module. 
+*Note the use of `_` as a prefix file for files like .gitignore, .editorconfig. Files with only extensions such as these are ignored. So we mark them specially, so that they can be read by `gulp.src`.
 
-*`.editorconfig`*
+*`_.editorconfig`*
 
 http://editorconfig.org/ 
 
@@ -251,7 +252,7 @@ And our test file. We shall wrote a test against the index.js using Mocha.
  
 The doc file. We
 
-*`.gitignore`*
+*`_.gitignore`*
 
 The gitignore file, for ignoring node_modules and editor specific folders that we do not wish to commit.
 
@@ -261,6 +262,35 @@ Most of our questions will target the package.json. This will be the most heavil
 
 #### What questions should we ask during scaffolding?
 
-Our questions will largely depend on our templates. 
+Our questions largely depend on our templates. Since our generator is just a node module, the heavy templated file in our case is `package.json`.
 
-Based on the templates, 
+We would be basically mimicing the `npm init` command and asking the same questions as it does. :)
+
+```sh
+$ npm init
+This utility will walk you through creating a package.json file.
+It only covers the most common items, and tries to guess sensible defaults.
+
+See `npm help json` for definitive documentation on these fields
+and exactly what they do.
+
+Use `npm install <pkg> --save` afterwards to install a package and
+save it as a dependency in the package.json file.
+
+Press ^C at any time to quit.
+name: (test)
+version: (1.0.0)
+description:
+entry point: (index.js)
+test command:
+git repository:
+keywords:
+author:
+license: (ISC)
+About to write to c:\sameeri\test\package.json:
+```
+
+We will ask for name, version, description, git repository, author, keywords and flush out the package.json.
+
+
+
