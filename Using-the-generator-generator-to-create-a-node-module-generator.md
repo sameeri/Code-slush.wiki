@@ -234,7 +234,7 @@ The .editorconfig file will make sure that there's consistency despite the choic
 
 Since a node module is code, we want to use a gulpfile for the build process. The gulpfile itself could have 2 tasks. `jsHint` and `mocha` based tests, thus establishing that we care for code, and code needs tests, and we write tests.
 
-**Note that mocha is a choice i am making. A generator could give multiple choices for a testing framework.**
+**Note that mocha is a choice i am making. A generator could provide the user multiple choices for a testing framework.**
 
 *`travis.yml`*
 
@@ -250,7 +250,7 @@ And our test file. We shall wrote a test against the index.js using Mocha.
 
 *`README.md`*
  
-The doc file. We
+The doc file.
 
 *`_.gitignore`*
 
