@@ -229,7 +229,7 @@ Different users use different environments to work with JS files. My own team at
 
 The .editorconfig file will make sure that there's consistency despite the choice made for an editor.
 
-*`gulpfile`*
+*`gulpfile.js`*
 
 Since a node module is code, we want to use a gulpfile for the build process. The gulpfile itself could have 2 tasks. `jsHint` and `mocha` based tests, thus establishing that we care for code, and code needs tests, and we write tests.
 
@@ -241,12 +241,26 @@ Since a node module is code, we want to use a gulpfile for the build process. Th
 
 *`index.js`*
 
-Our code file. 
+Our code file. We shall have a simple module exported.
 
 *`test/indexSpec.js`*
 
-And our test file.
+And our test file. We shall wrote a test against the index.js using Mocha.
 
 *`README.md`*
+ 
+The doc file. We
+
 *`.gitignore`*
+
+The gitignore file, for ignoring node_modules and editor specific folders that we do not wish to commit.
+
 *`package.json`*
+
+Most of our questions will target the package.json. This will be the most heavily templated file.
+
+#### What questions should we ask during scaffolding?
+
+Our questions will largely depend on our templates. 
+
+Based on the templates, 
