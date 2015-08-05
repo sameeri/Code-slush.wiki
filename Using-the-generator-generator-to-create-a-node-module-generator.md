@@ -24,9 +24,9 @@ $ npm install -g slush-generator
 
 ###### Identifying the goal
 
-We want to build a `node module generator`. There already is a [slush-node](https://www.npmjs.com/package/slush-node) but we want to make our own. 
+Let's say We want to build a `node module generator`. There already is a [slush-node](https://www.npmjs.com/package/slush-node) but we want to make our own. 
 
-A slush generator is a `node module`. It's a very specific type of node module. People don't require it and use it their application. They install it and run it with slush.
+A slush generator itself is a `node module`. It's a very specific type of node module. People don't require it and use it their application. They install it and run it with slush.
 
 You create a generator, and `npm publish` it and voila, the whole world can use your generator to scaffold their projects now. We will do that ourselves.
 
