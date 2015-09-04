@@ -222,7 +222,7 @@ This is a brainstorming session for code organization & best practices.
 I came up with this list of files for our node module. 
 *Note the use of `_` as a prefix file for files like .gitignore, .editorconfig. Files with only extensions such as these are ignored. So we mark them specially, so that they can be read by `gulp.src`.
 
-*`_.editorconfig`*
+*`_editorconfig`*
 
 http://editorconfig.org/ 
 
@@ -252,7 +252,7 @@ And our test file. We shall wrote a test against the index.js using Mocha.
  
 The doc file.
 
-*`_.gitignore`*
+*`_gitignore`*
 
 The gitignore file, for ignoring node_modules and editor specific folders that we do not wish to commit.
 
